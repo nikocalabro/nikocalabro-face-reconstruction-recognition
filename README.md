@@ -25,12 +25,46 @@ We experimentally compare classical and deep learning approaches to face recogni
 4. eigenfaces_vs_autoencoder.ipynb
 
     - Includes same implementation of Eigenfaces method, but compares it against an autoencoder
-    - Architecture:
+  
+      ```
+      Autoencoder Model Summary
+      ----------------------------------------------------------------
+              Layer (type)               Output Shape         Param #
+      ================================================================
+                  Conv2d-1         [-1, 16, 200, 180]             160
+               LeakyReLU-2         [-1, 16, 200, 180]               0
+               MaxPool2d-3          [-1, 16, 100, 90]               0
+                  Conv2d-4          [-1, 32, 100, 90]           4,640
+               LeakyReLU-5          [-1, 32, 100, 90]               0
+               MaxPool2d-6           [-1, 32, 50, 45]               0
+                  Conv2d-7           [-1, 64, 50, 45]          18,496
+               LeakyReLU-8           [-1, 64, 50, 45]               0
+               MaxPool2d-9           [-1, 64, 25, 22]               0
+                 Linear-10                  [-1, 128]       4,505,728
+                Encoder-11                  [-1, 128]               0
+                 Linear-12                [-1, 35200]       4,540,800
+        ConvTranspose2d-13           [-1, 32, 25, 22]          18,464
+              LeakyReLU-14           [-1, 32, 25, 22]               0
+               Upsample-15           [-1, 32, 50, 44]               0
+        ConvTranspose2d-16           [-1, 16, 50, 44]           4,624
+              LeakyReLU-17           [-1, 16, 50, 44]               0
+               Upsample-18          [-1, 16, 100, 88]               0
+        ConvTranspose2d-19           [-1, 1, 100, 88]             145
+              LeakyReLU-20           [-1, 1, 100, 88]               0
+               Upsample-21          [-1, 1, 200, 180]               0
+                 Conv2d-22          [-1, 1, 200, 180]              10
+                Sigmoid-23          [-1, 1, 200, 180]               0
+                Decoder-24          [-1, 1, 200, 180]               0
+      ================================================================
+      Total params: 9,093,067
+      Trainable params: 9,093,067
+      Non-trainable params: 0
+      ```
       
    
 5. eigenfaces_vs_fisherfaces_cae.ipynb
 
     - Includes Eigenfaces method and autoencoder method but now introduces Fisherfaces
-    - Reveals how Fisherfaces is better at reconstruction than Eigenfaces 
+    - Reveals how Fisherfaces is better at recognition than Eigenfaces 
   
 
